@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>My Family</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --strawberry-milk: #FFD1D9;
+            --strawberry-cream: #FFE4E1;
+            --matcha-latte: #B5C8A1;
+            --matcha-foam: #C8E6C9;
+            --soft-lavender: #FFF0F5;
+            --vanilla-cream: #FFF5EE;
+            --cloud-grey: #F5F5F5;
+            --blush-pink: #FFB6C1;
+            --text-soft: #8A6A6A;
+            --text-dark: #5A4A4A;
+        }
+
+      
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--soft-lavender) 0%, var(--vanilla-cream) 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+    
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(45deg, var(--blush-pink), var(--strawberry-milk), var(--matcha-latte));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            font-weight: 800;
+            padding: 20px 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--strawberry-milk), var(--matcha-foam), var(--strawberry-milk));
+            border-radius: 10px;
+        }
+
+        .family-hero {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .family-photo {
+            width: 400px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 10px solid var(--vanilla-cream);
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.25);
+            transition: all 0.4s ease;
+        }
+
+        .family-photo:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px rgba(255, 182, 193, 0.35);
+            border-color: var(--strawberry-cream);
+        }
+
+        .photo-caption {
+            margin-top: 15px;
+            color: var(--text-soft);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .member-card {
+            background: rgba(255, 245, 238, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(255, 209, 217, 0.15);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 214, 217, 0.2);
+            transition: all 0.3s ease;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .member-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.25);
+        }
+
+        .member-icon {
+            font-size: 2.5rem;
+            color: var(--blush-pink);
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover .member-icon {
+            transform: scale(1.2);
+            color: var(--matcha-latte);
+        }
+
+        .member-card h3 {
+            color: var(--matcha-latte);
+            margin: 0 0 10px 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .member-card p {
+            color: var(--text-soft);
+            line-height: 1.6;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .member-card:nth-child(1) {
+            background: linear-gradient(135deg, var(--vanilla-cream), var(--strawberry-cream));
+        }
+
+        .member-card:nth-child(2) {
+            background: linear-gradient(135deg, var(--vanilla-cream), var(--matcha-foam));
+        }
+
+        .member-card:nth-child(3) {
+            background: linear-gradient(135deg, var(--vanilla-cream), var(--strawberry-milk));
+        }
+
+        .member-card:nth-child(4) {
+            background: linear-gradient(135deg, var(--matcha-foam), var(--soft-lavender));
+        }
+
+        .member-card:nth-child(5) {
+            background: linear-gradient(135deg, var(--strawberry-milk), var(--vanilla-cream));
+        }
+
+        .member-card:nth-child(6) {
+            background: linear-gradient(135deg, var(--blush-pink), var(--vanilla-cream));
+            color: white;
+        }
+
+        .member-card:nth-child(6) h3,
+        .member-card:nth-child(6) p {
+            color: white;
+        }
+
+        .member-card:nth-child(6) .member-icon {
+            color: white;
+        }
+
+        .values-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .values-title {
+            color: var(--matcha-latte);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .value-item {
+            background: var(--cloud-grey);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .value-icon {
+            font-size: 1.8rem;
+            color: var(--blush-pink);
+            margin-bottom: 10px;
+        }
+
+        .value-item h4 {
+            color: var(--text-dark);
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .value-item p {
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .moments-section {
+            margin: 50px 0;
+        }
+
+        .moment-card {
+            background: linear-gradient(135deg, var(--soft-lavender), var(--vanilla-cream));
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 10px 25px rgba(255, 209, 217, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .moment-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 30px rgba(255, 182, 193, 0.2);
+        }
+
+        .moment-icon {
+            font-size: 2rem;
+            color: var(--blush-pink);
+            min-width: 50px;
+        }
+
+        .moment-content h3 {
+            color: var(--matcha-latte);
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+        }
+
+        .moment-content p {
+            color: var(--text-soft);
+            margin: 0;
+            line-height: 1.6;
+        }
+     
+        .decorative-line {
+            height: 3px;
+            background: linear-gradient(90deg, var(--strawberry-milk), var(--matcha-foam));
+            margin: 40px auto;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .decorative-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+       
+        .flower-decoration {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.4;
+            z-index: 0;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .flower-decoration:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            color: var(--blush-pink);
+        }
+
+        .flower-decoration:nth-child(2) {
+            top: 15%;
+            right: 7%;
+            animation-delay: 1s;
+            color: var(--matcha-latte);
+        }
+
+        .flower-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 2s;
+            color: var(--strawberry-milk);
+        }
+
+        .flower-decoration:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 3s;
+            color: var(--matcha-foam);
+        }
+
+        .flower-decoration:nth-child(5) {
+            top: 25%;
+            left: 12%;
+            animation-delay: 4s;
+            color: var(--blush-pink);
+        }
+
+        .flower-decoration:nth-child(6) {
+            bottom: 30%;
+            right: 5%;
+            animation-delay: 5s;
+            color: var(--matcha-latte);
+        }
+
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) rotate(15deg) scale(1.1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        
+        @media (max-width: 992px) {
+            .family-grid,
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .page-header h1::after {
+                width: 250px;
+            }
+
+            .family-photo {
+                width: 300px;
+                height: 250px;
+            }
+
+            .family-grid,
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .moment-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .page-header h1::after {
+                width: 200px;
+            }
+
+            .family-photo {
+                width: 250px;
+                height: 200px;
+            }
+
+            .member-card,
+            .value-item {
+                padding: 20px;
+            }
+
+            .moment-card {
+                padding: 20px;
+            }
+
+            .flower-decoration {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   
+    <div class="flower-decoration">🌸</div>
+    <div class="flower-decoration">🍓</div>
+    <div class="flower-decoration">🍵</div>
+    <div class="flower-decoration">🌿</div>
+    <div class="flower-decoration">💖</div>
+    <div class="flower-decoration">✨</div>
+
+    <div class="main-container">
+        
+        <div class="page-header">
+            <h1>My Family</h1>
+        </div>
+
+       
+        <div class="family-hero">
+            <img src="imd318-pictures/family.jpg" alt="My Family" class="family-photo">
+            <p class="photo-caption">My wonderful family of six</p>
+        </div>
+
+        
+        <div class="decorative-line"></div>
+
+        
+        <div class="family-grid">
+           
+            <div class="member-card">
+                <div class="member-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Father</h3>
+                <p>Hardworking and disciplined, my role model for perseverance and dedication.</p>
+            </div>
+
+            
+            <div class="member-card">
+                <div class="member-icon">
+                    <i class="fas fa-user-nurse"></i>
+                </div>
+                <h3>Mother</h3>
+                <p>Caring and patient, the heart of our family who teaches us kindness daily.</p>
+            </div>
+
+            <div class="member-card">
+                <div class="member-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Older Brother</h3>
+                <p>Supportive and wise, always there to guide me with valuable advice.</p>
+            </div>
+
+           
+            <div class="member-card">
+                <div class="member-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>Older Brother</h3>
+                <p>Protective and fun-loving, brings laughter and joy to our family.</p>
+            </div>
+
+           
+            <div class="member-card">
+                <div class="member-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Younger Sister</h3>
+                <p>Energetic and creative, my partner in adventures and shared dreams.</p>
+            </div>
+
+            
+            <div class="member-card">
+                <div class="member-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Me (Irdina)</h3>
+                <p>The middle child, learning from everyone and grateful for this loving family.</p>
+            </div>
+        </div>
+
+       
+        <div class="values-section">
+            <h2 class="values-title">Family Values We Share</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Respect</h4>
+                    <p>Valuing each other's opinions and always communicating openly.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Support</h4>
+                    <p>Being each other's strongest cheerleaders through all challenges.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-laugh"></i>
+                    </div>
+                    <h4>Togetherness</h4>
+                    <p>Making time for shared moments that strengthen our bond.</p>
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="moments-section">
+            <div class="moment-card">
+                <div class="moment-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="moment-content">
+                    <h3>Weekly Dinner Tradition</h3>
+                    <p>Every weekend we gather for meals, sharing stories and laughter that fill our home with warmth.</p>
+                </div>
+            </div>
+
+            <div class="moment-card">
+                <div class="moment-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <div class="moment-content">
+                    <h3>Movie Nights</h3>
+                    <p>Cozy evenings spent watching films together, creating memories that last forever.</p>
+                </div>
+            </div>
+
+            <div class="moment-card">
+                <div class="moment-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <div class="moment-content">
+                    <h3>Unconditional Support</h3>
+                    <p>Through highs and lows, my family remains my constant source of strength and motivation.</p>
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="decorative-line"></div>
+
+    <script>
+        
+        document.querySelectorAll('.member-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.member-icon');
+                icon.style.transform = 'scale(1.2) rotate(5deg)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.member-icon');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            .back-button {
+                position: relative;
+                overflow: hidden;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>

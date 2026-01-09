@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>About Myself</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        :root {
+            --strawberry-milk: #FFD1D9;
+            --strawberry-cream: #FFE4E1;
+            --matcha-latte: #B5C8A1;
+            --matcha-foam: #C8E6C9;
+            --soft-lavender: #FFF0F5;
+            --vanilla-cream: #FFF5EE;
+            --cloud-grey: #F5F5F5;
+            --blush-pink: #FFB6C1;
+            --text-soft: #8A6A6A;
+            --text-dark: #5A4A4A;
+        }
+
+        
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--soft-lavender) 0%, var(--vanilla-cream) 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 3.5rem;
+            margin: 0;
+            background: linear-gradient(45deg, var(--blush-pink), var(--strawberry-milk), var(--matcha-latte));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            font-weight: 800;
+            padding: 20px 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--strawberry-milk), var(--matcha-foam), var(--strawberry-milk));
+            border-radius: 10px;
+        }
+
+        
+        .image-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .image-gallery img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 8px solid var(--vanilla-cream);
+            box-shadow: 0 15px 30px rgba(255, 182, 193, 0.25);
+            transition: all 0.4s ease;
+        }
+
+        .image-gallery img:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.4);
+            border-color: var(--strawberry-cream);
+        }
+
+        
+        .content-section {
+            background: rgba(255, 245, 238, 0.9);
+            border-radius: 25px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(255, 209, 217, 0.2);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 214, 217, 0.3);
+        }
+
+        .content-block {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--vanilla-cream);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .content-block:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.15);
+        }
+
+        .content-block:nth-child(even) {
+            flex-direction: row-reverse;
+            background: var(--cloud-grey);
+        }
+
+        .content-block img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 5px solid var(--matcha-foam);
+            box-shadow: 0 8px 15px rgba(181, 200, 161, 0.2);
+        }
+
+        .content-block p {
+            flex: 1;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+            text-align: justify;
+            margin: 0;
+        }
+
+        
+        .back-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--strawberry-milk), var(--blush-pink));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4);
+            background: linear-gradient(135deg, var(--blush-pink), var(--strawberry-milk));
+        }
+
+        .back-button i {
+            margin-right: 8px;
+        }
+
+        
+        .decorative-line {
+            height: 3px;
+            background: linear-gradient(90deg, var(--strawberry-milk), var(--matcha-foam));
+            margin: 30px auto;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .decorative-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        
+        .flower-decoration {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.4;
+            z-index: 0;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .flower-decoration:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            color: var(--blush-pink);
+        }
+
+        .flower-decoration:nth-child(2) {
+            top: 15%;
+            right: 7%;
+            animation-delay: 1s;
+            color: var(--matcha-latte);
+        }
+
+        .flower-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 2s;
+            color: var(--strawberry-milk);
+        }
+
+        .flower-decoration:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 3s;
+            color: var(--matcha-foam);
+        }
+
+        .flower-decoration:nth-child(5) {
+            top: 25%;
+            left: 12%;
+            animation-delay: 4s;
+            color: var(--blush-pink);
+        }
+
+        .flower-decoration:nth-child(6) {
+            bottom: 30%;
+            right: 5%;
+            animation-delay: 5s;
+            color: var(--matcha-latte);
+        }
+
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) rotate(15deg) scale(1.1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .image-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .image-gallery img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .content-block {
+                flex-direction: column !important;
+                text-align: center;
+                padding: 15px;
+            }
+
+            .content-block img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .content-block p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .image-gallery img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .content-block img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .flower-decoration {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <div class="flower-decoration">🌸</div>
+    <div class="flower-decoration">🍓</div>
+    <div class="flower-decoration">🍵</div>
+    <div class="flower-decoration">🌿</div>
+    <div class="flower-decoration">💖</div>
+    <div class="flower-decoration">✨</div>
+
+    <div class="main-container">
+        
+        <div class="page-header">
+            <h1>About Myself</h1>
+        </div>
+
+        
+        <div class="image-gallery">
+            <img src="imd318-pictures/SELFIE DALAM CAR.jpg" alt="Irdina in maroon hijab">
+            <img src="imd318-pictures/gif lam kereta.gif" alt="Irdina in car">
+        </div>
+
+        
+        <div class="decorative-line"></div>
+
+        
+        <div class="content-section">
+            
+            <div class="content-block">
+                <img src="imd318-pictures/lego.jpg" alt="Lego building">
+                <p>
+                    My name is Nur Irdina Aishah, and I live in Seri Kembangan, Selangor. In my free time, I love building LEGO sets because it allows me to express my creativity and patience. It feels satisfying to see the small pieces come together into something meaningful. I also enjoy listening to people and helping them whenever I can. Making others feel safe and comfortable around me is something I truly value. I believe that being kind, understanding, and willing to lend an ear can make a big difference in someone's day.
+                </p>
+            </div>
+
+            
+            <div class="content-block">
+                <img src="imd318-pictures/gambar ldf with camera.jpg" alt="Leadership program with camera">
+                <p>
+                    I am currently pursuing my Diploma in Information Management at Universiti Teknologi MARA (UiTM) Rembau. This course has helped me understand how information can be managed, organized, and presented effectively. My passion for leadership and teamwork started when I became a facilitator at the age of 17 during a Kem Jati Diri program for Form 2 students. That experience taught me how to guide others, plan activities, and communicate with different people. Since then, I have grown more confident and decided to become an Exco in UiTM Rembau. Although handling events can be challenging and tiring, I find it very rewarding because it allows me to learn, build teamwork, and create unforgettable experiences.
+                </p>
+            </div>
+
+            
+            <div class="content-block">
+                <img src="imd318-pictures/gambar dekan.jpg" alt="Photography from behind">
+                <p>
+                    Looking ahead, I plan to work in a field related to media or content creation, as I love photography and video editing. I enjoy capturing special moments and turning them into creative stories that can inspire others. I believe this path will allow me to combine my creativity, communication, and information management skills. My dream is to contribute to projects that are not only visually appealing but also meaningful to people. I am determined to keep learning, improving myself, and exploring new opportunities that will help me achieve my goals. For me, success means doing what I love while making a positive impact on others and that is what I strive for every day.
+                </p>
+            </div>
+        </div>
+
+        
+        <div class="decorative-line"></div>
+
+        
+
+    <script>
+       
+        document.querySelectorAll('.content-block img').forEach(img => {
+            img.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.boxShadow = '0 12px 25px rgba(181, 200, 161, 0.3)';
+                this.style.borderColor = 'var(--matcha-latte)';
+            });
+
+            img.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = '0 8px 15px rgba(181, 200, 161, 0.2)';
+                this.style.borderColor = 'var(--matcha-foam)';
+            });
+        });
+
+        
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size/2;
+            const y = e.clientY - rect.top - size/2;
+            
+            ripple.style.cssText = `
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.5);
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                width: ${size}px;
+                height: ${size}px;
+                top: ${y}px;
+                left: ${x}px;
+            `;
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            .back-button {
+                position: relative;
+                overflow: hidden;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>

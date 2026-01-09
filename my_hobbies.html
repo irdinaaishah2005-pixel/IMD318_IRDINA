@@ -1,0 +1,468 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Hobbies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        :root {
+            --strawberry-milk: #FFD1D9;
+            --strawberry-cream: #FFE4E1;
+            --matcha-latte: #B5C8A1;
+            --matcha-foam: #C8E6C9;
+            --soft-lavender: #FFF0F5;
+            --vanilla-cream: #FFF5EE;
+            --cloud-grey: #F5F5F5;
+            --blush-pink: #FFB6C1;
+            --text-soft: #8A6A6A;
+            --text-dark: #5A4A4A;
+        }
+
+        
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--soft-lavender) 0%, var(--vanilla-cream) 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(45deg, var(--blush-pink), var(--strawberry-milk), var(--matcha-latte));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            font-weight: 800;
+            padding: 20px 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--strawberry-milk), var(--matcha-foam), var(--strawberry-milk));
+            border-radius: 10px;
+        }
+
+        
+        .main-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .main-gallery img {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 8px solid var(--vanilla-cream);
+            box-shadow: 0 15px 30px rgba(255, 182, 193, 0.25);
+            transition: all 0.4s ease;
+        }
+
+        .main-gallery img:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.4);
+            border-color: var(--strawberry-cream);
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .hobby-card {
+            background: rgba(255, 245, 238, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(255, 209, 217, 0.15);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 214, 217, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.25);
+        }
+
+        .hobby-icon {
+            font-size: 2.5rem;
+            color: var(--blush-pink);
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover .hobby-icon {
+            transform: scale(1.2);
+            color: var(--matcha-latte);
+        }
+
+        .hobby-card h3 {
+            color: var(--matcha-latte);
+            margin: 0 0 15px 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hobby-card p {
+            color: var(--text-soft);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        
+        .hobby-card:nth-child(1) {
+            background: linear-gradient(135deg, var(--vanilla-cream), var(--strawberry-cream));
+        }
+
+        .hobby-card:nth-child(2) {
+            background: linear-gradient(135deg, var(--vanilla-cream), var(--matcha-foam));
+        }
+
+        .hobby-card:nth-child(3) {
+            background: linear-gradient(135deg, var(--vanilla-cream), var(--strawberry-milk));
+        }
+
+        .featured-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .featured-image {
+            width: 80%;
+            max-width: 500px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 10px solid var(--vanilla-cream);
+            box-shadow: 0 20px 40px rgba(181, 200, 161, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .featured-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(181, 200, 161, 0.3);
+            border-color: var(--matcha-foam);
+        }
+
+        .image-caption {
+            margin-top: 15px;
+            color: var(--text-soft);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, var(--matcha-foam), var(--soft-lavender));
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(181, 200, 161, 0.2);
+            border: 2px solid rgba(200, 230, 201, 0.3);
+        }
+
+        .summary-box p {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+
+        .decorative-line {
+            height: 3px;
+            background: linear-gradient(90deg, var(--strawberry-milk), var(--matcha-foam));
+            margin: 30px auto;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .decorative-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .flower-decoration {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.4;
+            z-index: 0;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .flower-decoration:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            color: var(--blush-pink);
+        }
+
+        .flower-decoration:nth-child(2) {
+            top: 15%;
+            right: 7%;
+            animation-delay: 1s;
+            color: var(--matcha-latte);
+        }
+
+        .flower-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 2s;
+            color: var(--strawberry-milk);
+        }
+
+        .flower-decoration:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 3s;
+            color: var(--matcha-foam);
+        }
+
+        .flower-decoration:nth-child(5) {
+            top: 25%;
+            left: 12%;
+            animation-delay: 4s;
+            color: var(--blush-pink);
+        }
+
+        .flower-decoration:nth-child(6) {
+            bottom: 30%;
+            right: 5%;
+            animation-delay: 5s;
+            color: var(--matcha-latte);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) rotate(15deg) scale(1.1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hobbies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .page-header h1::after {
+                width: 300px;
+            }
+
+            .main-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .main-gallery img {
+                width: 250px;
+                height: 350px;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .featured-image {
+                width: 90%;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .page-header h1::after {
+                width: 250px;
+            }
+
+            .main-gallery img {
+                width: 200px;
+                height: 300px;
+            }
+
+            .featured-image {
+                height: 250px;
+            }
+
+            .summary-box {
+                padding: 20px;
+            }
+
+            .hobby-card {
+                padding: 20px;
+            }
+
+            .flower-decoration {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flower-decoration">🌸</div>
+    <div class="flower-decoration">🍓</div>
+    <div class="flower-decoration">🍵</div>
+    <div class="flower-decoration">🌿</div>
+    <div class="flower-decoration">💖</div>
+    <div class="flower-decoration">✨</div>
+
+    <div class="main-container">
+  
+        <div class="page-header">
+            <h1>My Hobbies & Interests</h1>
+        </div>
+
+        <div class="main-gallery">
+            <img src="imd318-pictures/LAGU HOBBY.jpg" alt="Hobby photography 1">
+            <img src="imd318-pictures/GAMBAR CAMERA.jpg" alt="Hobby photography 2">
+            <img src="imd318-pictures/GAMBAR KEK.jpg" alt="Hobby photography 3">
+        </div>
+
+        <div class="decorative-line"></div>
+
+        <div class="hobbies-grid">
+           
+            <div class="hobby-card">
+                <div class="hobby-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3>Music</h3>
+                <p>I find peace in emotional and inspiring music that connects with my feelings. It helps me relax, stay focused, and appreciate moments of quiet reflection.</p>
+            </div>
+
+            <div class="hobby-card">
+                <div class="hobby-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Photography</h3>
+                <p>Capturing life's beautiful moments helps me see art in everyday things. From sunsets to simple smiles, photography teaches me to value the present.</p>
+            </div>
+
+            <div class="hobby-card">
+                <div class="hobby-icon">
+                    <i class="fas fa-cookie-bite"></i>
+                </div>
+                <h3>Baking</h3>
+                <p>The warmth of fresh pastries and joy of sharing homemade treats brings comfort and creativity to my life. Baking is my way of showing care through food.</p>
+            </div>
+        </div>
+
+      
+        <div class="summary-box">
+            <p>
+                These hobbies bring balance to my life as a university student. They help me relax, express myself, and find joy in simple pleasures. Each activity whether listening to music, capturing photos, or baking adds color and meaning to my everyday life.
+            </p>
+        </div>
+
+        <div class="decorative-line"></div>
+
+        
+
+    <script>
+  
+        document.querySelectorAll('.hobby-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.hobby-icon');
+                icon.style.transform = 'scale(1.2) rotate(5deg)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.hobby-icon');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        
+            const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            .back-button {
+                position: relative;
+                overflow: hidden;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
